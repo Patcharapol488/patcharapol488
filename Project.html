@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Vibration Detection System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+/* HEADER */
+header {
+  background: linear-gradient(to right, #2563eb, #60a5fa);
+  color: white;
+  padding: 40px;
+  text-align: center;
+}
+
+/* CONTAINER */
+.container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+/* CARD */
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* IMAGE (แก้ใหม่ให้แนวตั้ง) */
+.img-box {
+  width: 100%;
+  max-width: 350px;
+  aspect-ratio: 3/4;
+  background: #e2e8f0;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px auto;
+  overflow: hidden;
+}
+
+.img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: white;
+  padding: 5px;
+}
+
+/* BUTTON */
+.btn {
+  display: inline-block;
+  padding: 10px 15px;
+  background: #2563eb;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+/* TAG */
+.tag {
+  display: inline-block;
+  background: #e0f2fe;
+  color: #0369a1;
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+  margin-right: 5px;
+}
+
+/* CODE */
+.code-box {
+  background: #0f172a;
+  color: #38bdf8;
+  padding: 15px;
+  border-radius: 10px;
+  font-family: monospace;
+  overflow-x: auto;
+  max-height: 300px;
+}
+
+/* SCROLL ANIMATION */
+.hidden {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 0.8s;
+}
+
+.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>📡 ระบบตรวจจับการสั่นสะเทือน</h1>
+  <p>Vibration Detection System Project</p>
+</header>
+
+<div class="container">
+
+  <!-- รายละเอียด -->
+  <div class="card hidden">
+    <h2>📌 รายละเอียดโปรเจกต์</h2>
+    <p>
+      ระบบตรวจจับการสั่นสะเทือน ใช้ตรวจจับความผิดปกติและแจ้งเตือนแบบ Real-time 
+      เช่น การเคลื่อนไหวหรือแรงสั่นสะเทือนในพื้นที่
+    </p>
+
+    <h3>🔧 เทคโนโลยี</h3>
+    <span class="tag">Arduino</span>
+    <span class="tag">ESP8266</span>
+    <span class="tag">LINE Notify</span>
+  </div>
+
+  <!-- รูป -->
+  <div class="card hidden">
+    <h2>📸 ภาพโปรเจกต์</h2>
+
+    <div class="img-box">
+      <img src="Screenshot.png" alt="project">
+    </div>
+  </div>
+
+  <!-- ผลลัพธ์ -->
+  <div class="card hidden">
+    <h2>📊 ผลลัพธ์</h2>
+
+    <div class="img-box">
+      <img src="Screenshot 2026-03-27 215210.png" alt="result">
+    </div>
+
+    <p>
+      เมื่อเกิดการสั่นสะเทือน ระบบจะส่งการแจ้งเตือนไปยัง LINE แบบทันที 
+      พร้อมเปิด LED และ Buzzer เพื่อเตือนผู้ใช้งาน
+    </p>
+  </div>
+
+  <!-- โค้ด -->
+  <div class="card hidden">
+    <h2>💻 ตัวอย่างโค้ด</h2>
+
+    <div class="code-box">
+int sensorValue = digitalRead(sensorPin);
+
+if (sensorValue == HIGH) {
+  digitalWrite(ledRed, HIGH);
+  sendLineMessage("🚨 ตรวจพบการสั่นสะเทือน!");
+}
+    </div>
+  </div>
+
+  <a href="index.html" class="btn">⬅ กลับหน้าหลัก</a>
+
+</div>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+    }
+  });
+});
+
+document.querySelectorAll(".hidden").forEach(el=>{
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
